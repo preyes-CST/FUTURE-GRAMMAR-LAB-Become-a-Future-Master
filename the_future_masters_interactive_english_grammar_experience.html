@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE FUTURE MASTERS – Unlock the Secrets of the Future!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #2563EB;
+      --blue-dark: #1E3A8A;
+      --purple: #7C3AED;
+      --purple-light: #EDE9FE;
+      --turquoise: #06B6D4;
+      --turquoise-light: #CFFAFE;
+      --yellow: #FACC15;
+      --yellow-dark: #CA8A04;
+      --yellow-light: #FEF9C3;
+      --bg: #F0F9FF;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --green: #10B981;
+      --green-light: #D1FAE5;
+      --red: #EF4444;
+      --red-light: #FEE2E2;
+      --shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.12), 0 8px 10px -6px rgba(30, 58, 138, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #E0F2FE 0%, #EDE9FE 50%, #CFFAFE 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    /* Top HUD / Gamification Bar */
+    .hud-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(90deg, #1E1B4B 0%, #312E81 50%, #0E7490 100%);
+      color: #fff;
+      padding: 12px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .hud-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      font-size: 28px;
+      background: var(--yellow);
+      color: #1E1B4B;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--yellow-dark);
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--yellow);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #CFFAFE;
+      font-weight: 600;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill.points { background: rgba(250, 204, 21, 0.2); border-color: var(--yellow); color: var(--yellow); }
+    .stat-pill.streak { background: rgba(6, 182, 212, 0.25); border-color: #67E8F9; color: #CFFAFE; }
+
+    .badges-mini {
+      display: flex;
+      gap: 6px;
+    }
+
+    .badge-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 2px dashed rgba(255,255,255,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      opacity: 0.45;
+      transition: all 0.3s ease;
+      cursor: help;
+    }
+
+    .badge-chip.unlocked {
+      opacity: 1;
+      background: var(--yellow);
+      border: 2px solid #fff;
+      transform: scale(1.08);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.8);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      max-width: 1240px;
+      margin: 8px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #E0F2FE;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--turquoise), var(--yellow));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-ribbon {
+      max-width: 1240px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      border: none;
+      background: #fff;
+      color: var(--blue-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 15px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #CBD5E1;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      background: #F8FAFC;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: #fff;
+      box-shadow: 0 4px 0 #1E1B4B;
+    }
+
+    .nav-btn.completed {
+      border: 2px solid var(--green);
+    }
+
+    /* Main Container */
+    .main-stage {
+      max-width: 1160px;
+      margin: 20px auto 60px;
+      padding: 0 16px;
+    }
+
+    .section-view {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Visual Blocks */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      border: 2px solid rgba(37, 99, 235, 0.1);
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1E3A8A 0%, #6D28D9 55%, #0891B2 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: #1E1B4B;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .hero-banner h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    .hero-banner p {
+      font-size: 1.08rem;
+      color: #E0F2FE;
+      max-width: 780px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+    /* Visual Timeline */
+    .timeline-box {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+      border: 2px solid #BFDBFE;
+      border-radius: 20px;
+      padding: 22px;
+      margin-top: 16px;
+    }
+
+    .timeline-track {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .time-node {
+      flex: 1 1 200px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      border-top: 6px solid var(--blue);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .time-node.will { border-top-color: var(--purple); }
+    .time-node.going { border-top-color: var(--blue); }
+    .time-node.cont { border-top-color: var(--turquoise); }
+    .time-node.simp { border-top-color: var(--yellow-dark); }
+
+    .time-node .icon { font-size: 2rem; margin-bottom: 6px; }
+    .time-node h4 { font-size: 1.1rem; margin-bottom: 4px; }
+    .time-node p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Grammar Formula Box */
+    .formula-card {
+      background: linear-gradient(135deg, #EEF2FF, #ECFEFF);
+      border: 2px dashed var(--purple);
+      border-radius: 18px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+
+    .formula-blocks {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .f-block {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #fff;
+    }
+
+    .f-subj { background: var(--blue); }
+    .f-aux { background: var(--purple); }
+    .f-verb { background: var(--turquoise); color: #0F172A; }
+    .f-rest { background: var(--yellow); color: #0F172A; }
+
+    /* Example Tabs / Rows */
+    .example-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .ex-item {
+      background: #F8FAFC;
+      border-left: 5px solid var(--turquoise);
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .ex-item.neg { border-left-color: var(--red); }
+    .ex-item.ques { border-left-color: var(--purple); }
+    .ex-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:active { transform: translateY(2px); }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 4px 0 var(--blue-dark); }
+    .btn-primary:hover { background: #1D4ED8; }
+    .btn-purple { background: var(--purple); color: #fff; box-shadow: 0 4px 0 #4C1D95; }
+    .btn-yellow { background: var(--yellow); color: #1E1B4B; box-shadow: 0 4px 0 var(--yellow-dark); }
+    .btn-turquoise { background: var(--turquoise); color: #0F172A; box-shadow: 0 4px 0 #0E7490; }
+    .btn-outline { background: #fff; color: var(--blue-dark); border: 2px solid #CBD5E1; }
+
+    /* Interactive Practice & Quiz UI */
+    .quiz-box {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 800;
+      color: var(--purple);
+    }
+
+    .q-prompt {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .opt-btn {
+      background: #fff;
+      border: 2px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: #EFF6FF;
+      transform: translateY(-2px);
+    }
+
+    .opt-btn.correct {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: #065F46;
+    }
+
+    .opt-btn.wrong {
+      background: var(--red-light);
+      border-color: var(--red);
+      color: #991B1B;
+    }
+
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-banner.show { display: block; animation: fadeSlide 0.25s ease; }
+    .feedback-banner.ok { background: var(--green-light); color: #065F46; border: 2px solid var(--green); }
+    .feedback-banner.err { background: var(--red-light); color: #991B1B; border: 2px solid var(--red); }
+
+    /* Input fields */
+    .text-input {
+      padding: 11px 15px;
+      border: 2px solid #94A3B8;
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .text-input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18); }
+
+    /* Comparison Table */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .comp-table th {
+      background: var(--blue-dark);
+      color: #fff;
+      padding: 14px;
+      text-align: left;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .comp-table td {
+      padding: 14px;
+      border-bottom: 1px solid #E2E8F0;
+      background: #fff;
+      font-weight: 600;
+    }
+
+    .comp-table tr:nth-child(even) td { background: #F8FAFC; }
+
+    /* Game Selector */
+    .game-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .game-tab-btn {
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--purple);
+      background: #fff;
+      color: var(--purple);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .game-tab-btn.active {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    /* Drag & Drop / Sorting Game */
+    .sort-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 70px;
+      padding: 14px;
+      background: #EEF2FF;
+      border-radius: 16px;
+      border: 2px dashed var(--blue);
+      margin-bottom: 18px;
+    }
+
+    .drag-card {
+      background: #fff;
+      border: 2px solid var(--blue);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: grab;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+      user-select: none;
+    }
+
+    .drag-card.selected {
+      background: var(--yellow-light);
+      border-color: var(--yellow-dark);
+      transform: scale(1.03);
+    }
+
+    .drop-zones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .drop-zone {
+      background: #fff;
+      border: 2.5px dashed #94A3B8;
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 170px;
+      transition: all 0.2s;
+    }
+
+    .drop-zone.drag-over {
+      border-color: var(--turquoise);
+      background: #ECFEFF;
+    }
+
+    .drop-zone h4 {
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+      font-size: 1rem;
+      border-bottom: 2px solid #F1F5F9;
+      padding-bottom: 6px;
+    }
+
+    /* Word Scramble / Builder */
+    .word-bank, .sentence-slot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 54px;
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .word-bank { background: #F1F5F9; border: 2px dashed #94A3B8; }
+    .sentence-slot { background: #FEF9C3; border: 2px solid var(--yellow-dark); }
+
+    .word-tile {
+      background: var(--blue);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--blue-dark);
+    }
+
+    .sentence-slot .word-tile {
+      background: var(--purple);
+      box-shadow: 0 3px 0 #4C1D95;
+    }
+
+    /* Warmup Box */
+    .warmup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .warmup-card {
+      background: #F8FAFC;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid #E2E8F0;
+    }
+
+    .warmup-card label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--blue-dark);
+    }
+
+    .warmup-card input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid #CBD5E1;
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #1E1B4B;
+      color: var(--yellow);
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      z-index: 999;
+      display: none;
+      border: 2px solid var(--yellow);
+    }
+
+    .toast.show { display: block; animation: fadeSlide 0.3s ease; }
+
+    /* Calendar & Timetable Visuals */
+    .visual-widget {
+      background: #fff;
+      border: 2px solid #CBD5E1;
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 14px 0;
+    }
+
+    .visual-widget-head {
+      background: var(--turquoise);
+      color: #0F172A;
+      font-weight: 800;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .visual-widget-body {
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .cal-day {
+      background: #F0F9FF;
+      border: 1.5px solid #BAE6FD;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .hero-banner h1 { font-size: 1.65rem; }
+      .brand-title { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP GAMIFICATION HUD -->
+  <header class="hud-header">
+    <div class="hud-inner">
+      <div class="brand-box">
+        <div class="brand-logo">🚀</div>
+        <div>
+          <div class="brand-title">THE FUTURE MASTERS</div>
+          <div class="brand-sub">Unlock the Secrets of the Future! • Grade 5 (A2)</div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill points">⭐ <span id="score-val">0</span> pts</div>
+        <div class="stat-pill streak">🔥 Streak: <span id="streak-val">0</span></div>
+        <div class="badges-mini" title="Mission Badges">
+          <div class="badge-chip" id="badge-m1" title="🚀 Future Explorer – Mission 1 Completed">🚀</div>
+          <div class="badge-chip" id="badge-m2" title="🔮 Prediction Master – Mission 2 Completed">🔮</div>
+          <div class="badge-chip" id="badge-m3" title="📅 Arrangement Expert – Mission 3 Completed">📅</div>
+          <div class="badge-chip" id="badge-m4" title="⏰ Schedule Genius – Mission 4 Completed">⏰</div>
+          <div class="badge-chip" id="badge-champ" title="🏆 FUTURE MASTERS CHAMPION">🏆</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <span>Adventure Progress</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span id="progress-pct">0%</span>
+    </div>
+  </header>
+
+  <!-- NAVIGATION RIBBON -->
+  <nav class="nav-ribbon" id="nav-ribbon">
+    <button class="nav-btn active" data-target="sec-intro">🛸 Intro: Time Travel</button>
+    <button class="nav-btn" data-target="sec-m1">🚀 Mission 1: WILL</button>
+    <button class="nav-btn" data-target="sec-m2">🔮 Mission 2: GOING TO</button>
+    <button class="nav-btn" data-target="sec-m3">📅 Mission 3: PRES. CONTINUOUS</button>
+    <button class="nav-btn" data-target="sec-m4">⏰ Mission 4: PRES. SIMPLE</button>
+    <button class="nav-btn" data-target="sec-compare">🕵️ Future Detectives</button>
+    <button class="nav-btn" data-target="sec-games">🎮 6 Practice Games</button>
+    <button class="nav-btn" data-target="sec-exam">🏆 Final Assessment</button>
+  </nav>
+
+  <main class="main-stage">
+
+    <!-- =========================================================
+         SECTION 0: INTRODUCTION – TIME TRAVEL CHALLENGE
+         ========================================================= -->
+    <section class="section-view active" id="sec-intro">
+      <div class="hero-banner">
+        <span class="hero-badge">Welcome, Future Explorer! 🛰️</span>
+        <h1>THE FUTURE MASTERS: Unlock the Secrets of the Future!</h1>
+        <p>Step inside our Time Machine! In English, there isn’t just one way to talk about tomorrow. Complete <strong>4 Missions</strong>, play <strong>6 Interactive Games</strong>, and pass the <strong>Final Challenge</strong> to become a <em>Future Masters Champion</em>!</p>
+      </div>
+
+      <div class="card">
+        <h2>🎯 Your Mission Objectives</h2>
+        <p style="color:var(--muted); margin-bottom:14px;">By the end of this adventure, you will be able to:</p>
+        <div class="grid-2">
+          <div class="ex-item"><strong>1. Identify</strong> the four future structures in English.</div>
+          <div class="ex-item"><strong>2. Understand</strong> when to use WILL, GOING TO, PRESENT CONTINUOUS &amp; PRESENT SIMPLE.</div>
+          <div class="ex-item"><strong>3. Build</strong> affirmative, negative, and question sentences.</div>
+          <div class="ex-item"><strong>4. Spot &amp; Fix</strong> common future grammar mistakes!</div>
+        </div>
+      </div>
+
+      <!-- Visual Timeline -->
+      <div class="card">
+        <h2>⏳ The Future Time-Travel Timeline</h2>
+        <p>Look at how different situations use different future engines:</p>
+        <div class="timeline-box">
+          <div style="display:flex; justify-content:space-between; font-weight:800; color:var(--blue-dark);">
+            <span>⚡ NOW (Speaking Moment)</span>
+            <span>➡️➡️➡️ FUTURE TIME ➡️➡️➡️</span>
+          </div>
+          <div class="timeline-track">
+            <div class="time-node will">
+              <div class="icon">🤖</div>
+              <h4>1. WILL</h4>
+              <p><strong>Instant Decisions, Promises &amp; Opinions</strong><br><em>"I think robots will help us!"</em></p>
+            </div>
+            <div class="time-node going">
+              <div class="icon">🎯</div>
+              <h4>2. BE GOING TO</h4>
+              <p><strong>Plans, Intentions &amp; Visible Clues</strong><br><em>"Look at those clouds! It is going to rain."</em></p>
+            </div>
+            <div class="time-node cont">
+              <div class="icon">📅</div>
+              <h4>3. PRESENT CONTINUOUS</h4>
+              <p><strong>Organized Arrangements with Time/People</strong><br><em>"I am meeting Ana at 5 p.m."</em></p>
+            </div>
+            <div class="time-node simp">
+              <div class="icon">🚉</div>
+              <h4>4. PRESENT SIMPLE</h4>
+              <p><strong>Official Timetables &amp; Fixed Schedules</strong><br><em>"The train leaves at 8:30 tomorrow."</em></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warm-up Activity -->
+      <div class="card">
+        <h2>🌟 Warm-Up Challenge: "How will your life be in 10 years?"</h2>
+        <p>Imagine you are 20 or 21 years old! Complete your Time Capsule below and launch it for <strong>+15 bonus points</strong>!</p>
+        <div class="warmup-grid">
+          <div class="warmup-card">
+            <label>🔮 Prediction (use WILL):</label>
+            <input type="text" id="wu-1" placeholder="e.g., I think I will live in a smart house." />
+          </div>
+          <div class="warmup-card">
+            <label>🎯 Plan / Intention (use GOING TO):</label>
+            <input type="text" id="wu-2" placeholder="e.g., I am going to travel around the world." />
+          </div>
+          <div class="warmup-card">
+            <label>📅 Next Weekend Arrangement (Pres. Continuous):</label>
+            <input type="text" id="wu-3" placeholder="e.g., I am playing football on Saturday." />
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <button class="btn btn-yellow" onclick="submitWarmup()">🚀 Launch Time Capsule (+15 pts)</button>
+        </div>
+        <div class="feedback-banner" id="warmup-fb"></div>
+      </div>
+
+      <div class="footer-nav">
+        <span></span>
+        <button class="btn btn-primary" onclick="goSection('sec-m1')">Start Mission 1: WILL ➡️</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MISSION 1: WILL
+         ========================================================= -->
+    <section class="section-view" id="sec-m1">
+      <div class="hero-banner" style="background: linear-gradient(135deg, #4C1D95, #2563EB);">
+        <span class="hero-badge">Mission 1 of 4 • Badge: 🚀 Future Explorer</span>
+        <h1>MISSION 1: WILL</h1>
+        <p>Predictions, Spontaneous Decisions, Promises &amp; Offers</p>
+      </div>
+
+      <div class="card">
+        <h2>🤖 When do we use WILL?</h2>
+        <div class="grid-3" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:14px; margin-top:12px;">
+          <div class="ex-item">
+            <span class="ex-tag">1. Predictions &amp; Opinions</span>
+            What we think or guess about the future.<br><em>"I think robots <strong>will help</strong> teachers."</em>
+          </div>
+          <div class="ex-item">
+            <span class="ex-tag">2. Spontaneous Decisions</span>
+            Decisions made right now at the moment of speaking.<br><em>"The phone is ringing! I <strong>will answer</strong> it."</em>
+          </div>
+          <div class="ex-item">
+            <span class="ex-tag">3. Promises &amp; Offers</span>
+            Helping someone or promising something.<br><em>"I <strong>will help</strong> you with your homework."</em>
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <h3>🧩 Grammar Formula</h3>
+          <div class="formula-blocks">
+            <span class="f-block f-subj">Subject (I, you, he, she, it, we, they)</span>
+            <span>+</span>
+            <span class="f-block f-aux">will / won't</span>
+            <span>+</span>
+            <span class="f-block f-verb">Base Verb (no -s, no -ing!)</span>
+          </div>
+          <p style="margin-top:10px; font-weight:700; color:var(--purple);">
+            💡 Magic Clue Words: <em>I think, I believe, probably, maybe, I hope</em>
+          </p>
+        </div>
+
+        <div class="example-grid">
+          <div class="ex-item">
+            <span class="ex-tag">✅ Affirmative</span>
+            <strong>I think robots will help teachers.</strong><br>
+            <strong>I will help you with your homework.</strong>
+          </div>
+          <div class="ex-item neg">
+            <span class="ex-tag">❌ Negative (will not = won't)</span>
+            <strong>She won't travel tomorrow.</strong><br>
+            <strong>We won't forget your birthday!</strong>
+          </div>
+          <div class="ex-item ques">
+            <span class="ex-tag">❓ Question &amp; Short Answers</span>
+            <strong>Will you play with us?</strong><br>
+            👉 <em>Yes, I will. / No, I won't.</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission 1 Practice -->
+      <div class="card">
+        <h2>⚡ Mission 1 Quick Challenge (Complete all 4 to earn the 🚀 Badge!)</h2>
+        <div id="m1-practice"></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-outline" onclick="goSection('sec-intro')">⬅️ Back to Intro</button>
+        <button class="btn btn-primary" onclick="goSection('sec-m2')">Next: Mission 2 (GOING TO) ➡️</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MISSION 2: BE GOING TO
+         ========================================================= -->
+    <section class="section-view" id="sec-m2">
+      <div class="hero-banner" style="background: linear-gradient(135deg, #1E40AF, #0891B2);">
+        <span class="hero-badge">Mission 2 of 4 • Badge: 🔮 Prediction Master</span>
+        <h1>MISSION 2: BE GOING TO</h1>
+        <p>Plans, Intentions &amp; Evidence-Based Predictions</p>
+      </div>
+
+      <div class="card">
+        <h2>🔮 Two Superpowers of BE GOING TO</h2>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="ex-item" style="border-left-color:var(--blue);">
+            <span class="ex-tag">Power 1: Personal Plan / Intention</span>
+            You already decided this BEFORE speaking!<br>
+            <em>"I <strong>am going to study</strong> English tonight."</em><br>
+            <em>"They <strong>are going to visit</strong> London next year."</em>
+          </div>
+          <div class="ex-item" style="border-left-color:var(--yellow-dark); background:var(--yellow-light);">
+            <span class="ex-tag">Power 2: Prediction with Visible Evidence 👀</span>
+            You can SEE, HEAR, or FEEL clues right now!<br>
+            <em>"Look at those dark clouds! It <strong>is going to rain</strong>."</em><br>
+            <em>"Watch out! That cup <strong>is going to fall</strong>!"</em>
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <h3>🧩 Grammar Formula</h3>
+          <div class="formula-blocks">
+            <span class="f-block f-subj">Subject</span>
+            <span>+</span>
+            <span class="f-block f-aux">am / is / are</span>
+            <span>+</span>
+            <span class="f-block f-rest">going to</span>
+            <span>+</span>
+            <span class="f-block f-verb">Base Verb</span>
+          </div>
+        </div>
+
+        <div class="example-grid">
+          <div class="ex-item">
+            <span class="ex-tag">✅ Affirmative</span>
+            <strong>I am going to study English tonight.</strong><br>
+            <strong>They are going to visit London next year.</strong>
+          </div>
+          <div class="ex-item neg">
+            <span class="ex-tag">❌ Negative</span>
+            <strong>He isn't going to play video games.</strong><br>
+            <strong>We aren't going to stay at home.</strong>
+          </div>
+          <div class="ex-item ques">
+            <span class="ex-tag">❓ Question &amp; Short Answers</span>
+            <strong>Are you going to watch the movie?</strong><br>
+            👉 <em>Yes, I am. / No, I'm not.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚡ Mission 2 Quick Challenge (Complete all 4 to earn the 🔮 Badge!)</h2>
+        <div id="m2-practice"></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-outline" onclick="goSection('sec-m1')">⬅️ Mission 1</button>
+        <button class="btn btn-primary" onclick="goSection('sec-m3')">Next: Mission 3 (PRES. CONTINUOUS) ➡️</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MISSION 3: PRESENT CONTINUOUS
+         ========================================================= -->
+    <section class="section-view" id="sec-m3">
+      <div class="hero-banner" style="background: linear-gradient(135deg, #0E7490, #7C3AED);">
+        <span class="hero-badge">Mission 3 of 4 • Badge: 📅 Arrangement Expert</span>
+        <h1>MISSION 3: PRESENT CONTINUOUS</h1>
+        <p>Organized Future Arrangements</p>
+      </div>
+
+      <div class="card">
+        <h2>📅 Why use Present Continuous for the Future?</h2>
+        <p>We use <strong>Present Continuous</strong> when a future event is <strong>already organized or agreed upon</strong>—usually in your calendar with a <strong>specific time, place, or another person</strong>!</p>
+
+        <!-- Visual Calendar -->
+        <div class="visual-widget">
+          <div class="visual-widget-head">
+            <span>📆 MY WEEKEND PLANNER (Confirmed Arrangements)</span>
+            <span>100% Organized!</span>
+          </div>
+          <div class="visual-widget-body">
+            <div class="cal-day">
+              <strong>FRIDAY • 5:00 PM</strong><br>
+              👫 Meeting friends at the park<br>
+              <em>"I am meeting my friends at 5 p.m."</em>
+            </div>
+            <div class="cal-day">
+              <strong>SATURDAY • 7:00 PM</strong><br>
+              🎉 Birthday Party at Leo's house<br>
+              <em>"We are having a party on Saturday."</em>
+            </div>
+            <div class="cal-day">
+              <strong>SUNDAY • 10:00 AM</strong><br>
+              ⚽ Football Match vs. Tigers<br>
+              <em>"Are you playing football tomorrow?"</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <h3>🧩 Grammar Formula</h3>
+          <div class="formula-blocks">
+            <span class="f-block f-subj">Subject</span>
+            <span>+</span>
+            <span class="f-block f-aux">am / is / are</span>
+            <span>+</span>
+            <span class="f-block f-verb">Verb-ing</span>
+            <span>+</span>
+            <span class="f-block f-rest">Future Time (tomorrow, at 5 p.m.)</span>
+          </div>
+        </div>
+
+        <div class="example-grid">
+          <div class="ex-item">
+            <span class="ex-tag">✅ Affirmative</span>
+            <strong>I am meeting my friends at 5 p.m.</strong><br>
+            <strong>We are having a party on Saturday.</strong>
+          </div>
+          <div class="ex-item neg">
+            <span class="ex-tag">❌ Negative</span>
+            <strong>She isn't travelling next weekend.</strong><br>
+            <strong>They aren't coming to dinner tonight.</strong>
+          </div>
+          <div class="ex-item ques">
+            <span class="ex-tag">❓ Question &amp; Short Answers</span>
+            <strong>Are you playing football tomorrow?</strong><br>
+            👉 <em>Yes, I am. / No, I'm not.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚡ Mission 3 Quick Challenge (Complete all 4 to earn the 📅 Badge!)</h2>
+        <div id="m3-practice"></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-outline" onclick="goSection('sec-m2')">⬅️ Mission 2</button>
+        <button class="btn btn-primary" onclick="goSection('sec-m4')">Next: Mission 4 (PRES. SIMPLE) ➡️</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MISSION 4: PRESENT SIMPLE
+         ========================================================= -->
+    <section class="section-view" id="sec-m4">
+      <div class="hero-banner" style="background: linear-gradient(135deg, #1E3A8A, #CA8A04);">
+        <span class="hero-badge">Mission 4 of 4 • Badge: ⏰ Schedule Genius</span>
+        <h1>MISSION 4: PRESENT SIMPLE</h1>
+        <p>Timetables &amp; Fixed Official Schedules</p>
+      </div>
+
+      <div class="card">
+        <h2>⏰ When do we use Present Simple for the Future?</h2>
+        <p>We use <strong>Present Simple</strong> for future events controlled by a <strong>timetable, clock, transport schedule, school bell, or cinema program</strong>!</p>
+
+        <!-- Visual Timetable -->
+        <div class="visual-widget">
+          <div class="visual-widget-head" style="background:var(--yellow);">
+            <span>🚉 CENTRAL STATION &amp; SCHOOL TIMETABLE</span>
+            <span>🕒 Fixed Clock Times</span>
+          </div>
+          <div class="visual-widget-body">
+            <div class="cal-day">
+              <strong>🏫 School Bell</strong><br>
+              7:00 AM Monday<br>
+              <em>"School starts at 7:00 a.m. on Monday."</em>
+            </div>
+            <div class="cal-day">
+              <strong>🚄 Express Train</strong><br>
+              8:30 AM Tomorrow<br>
+              <em>"The train leaves at 8:30 tomorrow."</em>
+            </div>
+            <div class="cal-day">
+              <strong>🎬 Space Movie</strong><br>
+              6:00 PM Tonight<br>
+              <em>"The movie begins at 6 p.m."</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <h3>🧩 Grammar Formula</h3>
+          <div class="formula-blocks">
+            <span class="f-block f-subj">Subject</span>
+            <span>+</span>
+            <span class="f-block f-verb">Base Verb (add -s / -es for he, she, it!)</span>
+            <span>+</span>
+            <span class="f-block f-rest">Schedule Time</span>
+          </div>
+        </div>
+
+        <div class="example-grid">
+          <div class="ex-item">
+            <span class="ex-tag">✅ Affirmative</span>
+            <strong>The train leaves at 8:30 tomorrow.</strong><br>
+            <strong>School starts at 7:00 a.m. on Monday.</strong><br>
+            <strong>The movie begins at 6 p.m.</strong>
+          </div>
+          <div class="ex-item neg">
+            <span class="ex-tag">❌ Negative (don't / doesn't)</span>
+            <strong>The plane doesn't arrive until 9 p.m.</strong><br>
+            <strong>Classes don't start at 8:00.</strong>
+          </div>
+          <div class="ex-item ques">
+            <span class="ex-tag">❓ Question &amp; Short Answers</span>
+            <strong>What time does the bus leave?</strong><br>
+            👉 <em>It leaves at 7:15. / Yes, it does.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚡ Mission 4 Quick Challenge (Complete all 4 to earn the ⏰ Badge!)</h2>
+        <div id="m4-practice"></div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-outline" onclick="goSection('sec-m3')">⬅️ Mission 3</button>
+        <button class="btn btn-primary" onclick="goSection('sec-compare')">Next: Future Detectives Lab ➡️</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GRAMMAR COMPARISON: THE FUTURE DETECTIVES
+         ========================================================= -->
+    <section class="section-view" id="sec-compare">
+      <div class="hero-banner" style="background: linear-gradient(135deg, #312E81, #0E7490);">
+        <span class="hero-badge">Detective Headquarters 🕵️‍♂️</span>
+        <h1>THE FUTURE DETECTIVES: Compare &amp; Decide!</h1>
+        <p>Use the Master Chart and 4-Step Decision Scanner to choose the right future tense every single time.</p>
+      </div>
+
+      <div class="card">
+        <h2>📊 Master Comparison Chart</h2>
+        <div style="overflow-x:auto;">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>Structure</th>
+                <th>Main Use</th>
+                <th>Signal Clues</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>WILL</strong></td>
+                <td>Predictions, spontaneous decisions &amp; promises</td>
+                <td><em>I think, maybe, probably, right now!</em></td>
+                <td>I think it <strong>will rain</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>GOING TO</strong></td>
+                <td>Plans &amp; intentions; evidence-based predictions</td>
+                <td><em>Decided before, Look at those clouds!</em></td>
+                <td>I <strong>am going to study</strong> tonight.</td>
+              </tr>
+              <tr>
+                <td><strong>PRESENT CONTINUOUS</strong></td>
+                <td>Organized future arrangements</td>
+                <td><em>Calendar, place, person, specific time</em></td>
+                <td>I <strong>am meeting</strong> Ana tomorrow.</td>
+              </tr>
+              <tr>
+                <td><strong>PRESENT SIMPLE</strong></td>
+                <td>Fixed schedules and timetables</td>
+                <td><em>Train, plane, school, movie, clock time</em></td>
+                <td>The train <strong>leaves</strong> at 9.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Visual Decision-Making Guide -->
+      <div class="card">
+        <h2>🧭 Visual Decision-Making Guide</h2>
+        <p>Ask yourself these 4 detective questions in order:</p>
+        <div class="grid-4" style="margin-top:14px;">
+          <div class="time-node will">
+            <div class="icon">1️⃣</div>
+            <h4>Spontaneous decision, promise, or opinion?</h4>
+            <p style="margin-top:8px;"><span class="f-block f-aux" style="display:inline-block;">👉 WILL</span></p>
+          </div>
+          <div class="time-node going">
+            <div class="icon">2️⃣</div>
+            <h4>Intention already decided or visible evidence?</h4>
+            <p style="margin-top:8px;"><span class="f-block f-subj" style="display:inline-block;">👉 GOING TO</span></p>
+          </div>
+          <div class="time-node cont">
+            <div class="icon">3️⃣</div>
+            <h4>Arranged personal event with people/time?</h4>
+            <p style="margin-top:8px;"><span class="f-block f-verb" style="display:inline-block;">👉 PRES. CONTINUOUS</span></p>
+          </div>
+          <div class="time-node simp">
+            <div class="icon">4️⃣</div>
+            <h4>Official timetable or fixed schedule?</h4>
+            <p style="margin-top:8px;"><span class="f-block f-rest" style="display:inline-block;">👉 PRES. SIMPLE</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contrasting Examples -->
+      <div class="card">
+        <h2>🔍 Spot the Subtle Difference! (Contrasting Pairs)</h2>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="ex-item">
+            <span class="ex-tag">Spontaneous vs. Planned</span>
+            ⚡ <em>"Oh, we have no milk! I <strong>will buy</strong> some now."</em> (Decided just now)<br>
+            🎯 <em>"I <strong>am going to buy</strong> milk later. It's on my list."</em> (Planned earlier)
+          </div>
+          <div class="ex-item">
+            <span class="ex-tag">Opinion vs. Evidence</span>
+            🔮 <em>"I think our team <strong>will win</strong> the cup."</em> (Personal opinion)<br>
+            👀 <em>"It's 4–0 with 1 minute left! We <strong>are going to win</strong>!"</em> (Clear evidence)
+          </div>
+          <div class="ex-item">
+            <span class="ex-tag">Personal Arrangement vs. Timetable</span>
+            📅 <em>"I <strong>am flying</strong> to Madrid tomorrow with Dad."</em> (Personal travel arrangement)<br>
+            ⏰ <em>"The flight <strong>leaves</strong> at 10:15 a.m."</em> (Airline timetable)
+          </div>
+          <div class="ex-item">
+            <span class="ex-tag">Intention vs. Fixed Arrangement</span>
+            💭 <em>"I <strong>am going to have</strong> a party soon."</em> (General intention)<br>
+            🥳 <em>"We <strong>are having</strong> a party on Saturday at 6 p.m."</em> (Invitations sent!)
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-outline" onclick="goSection('sec-m4')">⬅️ Mission 4</button>
+        <button class="btn btn-purple" onclick="goSection('sec-games')">Enter the 6 Interactive Games Arcade 🎮 ➡️</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6 INTERACTIVE PRACTICE GAMES
+         ========================================================= -->
+    <section class="section-view" id="sec-games">
+      <div class="hero-banner" style="background: linear-gradient(135deg, #6D28D9, #06B6D4);">
+        <span class="hero-badge">Interactive Training Arcade 🎮</span>
+        <h1>6 PRACTICE GAMES: Power Up Your Skills!</h1>
+        <p>Play all 6 functional games! Earn <strong>+10 pts</strong> per correct answer and <strong>+15 bonus pts</strong> for 3-in-a-row streaks!</p>
+      </div>
+
+      <div class="game-tabs" id="game-tabs">
+        <button class="game-tab-btn active" onclick="openGame(1, this)">🕵️ Game 1: Grammar Detective (10)</button>
+        <button class="game-tab-btn" onclick="openGame(2, this)">✍️ Game 2: Complete the Future (10)</button>
+        <button class="game-tab-btn" onclick="openGame(3, this)">⏳ Game 3: Time Machine Sort (12)</button>
+        <button class="game-tab-btn" onclick="openGame(4, this)">🚨 Game 4: Spot the Mistake (8)</button>
+        <button class="game-tab-btn" onclick="openGame(5, this)">🧩 Game 5: Build the Sentence (8)</button>
+        <button class="game-tab-btn" onclick="openGame(6, this)">⚡ Game 6: Ultimate Future Quiz (15)</button>
+      </div>
+
+      <div class="card" id="game-stage">
+        <!-- Dynamic Game Content Rendered Here -->
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-outline" onclick="goSection('sec-compare')">⬅️ Future Detectives</button>
+        <button class="btn btn-yellow" onclick="goSection('sec-exam')">Take the Final Assessment (20 Qs) 🏆 ➡️</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FINAL ASSESSMENT (20 QUESTIONS)
+         ========================================================= -->
+    <section class="section-view" id="sec-exam">
+      <div class="hero-banner" style="background: linear-gradient(135deg, #1E1B4B, #7C3AED, #CA8A04);">
+        <span class="hero-badge">Final Boss Challenge 🏆</span>
+        <h1>FINAL ASSESSMENT: Become a Future Master!</h1>
+        <p>20 questions covering WILL, GOING TO, PRESENT CONTINUOUS, and PRESENT SIMPLE. Score 70%+ to unlock the <strong>🏆 FUTURE MASTERS CHAMPION</strong> badge and earn <strong>+50 bonus points</strong>!</p>
+      </div>
+
+      <div class="card" id="exam-stage">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn btn-outline" onclick="goSection('sec-games')">⬅️ Back to Practice Games</button>
+        <button class="btn btn-primary" onclick="goSection('sec-intro')">🔄 Return to Base</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       STATE & GAMIFICATION ENGINE
+       ===================================================================== */
+    const state = {
+      score: 0,
+      streak: 0,
+      warmupDone: false,
+      missionsCompleted: { m1: false, m2: false, m3: false, m4: false },
+      gamesCompleted: { g1: false, g2: false, g3: false, g4: false, g5: false, g6: false },
+      examCompleted: false,
+      answeredIds: new Set()
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function awardPoints(pts, uid = null) {
+      if (uid && state.answeredIds.has(uid)) return;
+      if (uid) state.answeredIds.add(uid);
+
+      state.score += pts;
+      state.streak += 1;
+
+      if (state.streak > 0 && state.streak % 3 === 0) {
+        state.score += 15;
+        showToast(`🔥 3-in-a-row Streak! +${pts} pts + 15 BONUS pts!`);
+      } else {
+        showToast(`⭐ +${pts} points!`);
+      }
+      updateHUD();
+    }
+
+    function resetStreak() {
+      state.streak = 0;
+      updateHUD();
+    }
+
+    function unlockBadge(key, label) {
+      if (!state.missionsCompleted[key]) {
+        state.missionsCompleted[key] = true;
+        state.score += 20;
+        const el = document.getElementById(`badge-${key}`);
+        if (el) el.classList.add('unlocked');
+        showToast(`🎉 Badge Unlocked: ${label}! (+20 bonus pts)`);
+        updateHUD();
+      }
+    }
+
+    function updateHUD() {
+      document.getElementById('score-val').textContent = state.score;
+      document.getElementById('streak-val').textContent = state.streak;
+
+      // Progress calculation across 11 milestones (4 missions + 6 games + 1 exam)
+      let done = 0;
+      Object.values(state.missionsCompleted).forEach(v => { if (v) done++; });
+      Object.values(state.gamesCompleted).forEach(v => { if (v) done++; });
+      if (state.examCompleted) done++;
+      const pct = Math.round((done / 11) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-pct').textContent = pct + '%';
+
+      // Highlight nav completion
+      const navMap = {
+        'sec-m1': state.missionsCompleted.m1,
+        'sec-m2': state.missionsCompleted.m2,
+        'sec-m3': state.missionsCompleted.m3,
+        'sec-m4': state.missionsCompleted.m4,
+        'sec-games': Object.values(state.gamesCompleted).every(Boolean),
+        'sec-exam': state.examCompleted
+      };
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const tgt = btn.dataset.target;
+        if (navMap[tgt]) btn.classList.add('completed');
+      });
+    }
+
+    /* Navigation */
+    function goSection(secId) {
+      document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+      document.getElementById(secId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.target === secId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => goSection(btn.dataset.target));
+    });
+
+    /* Warmup */
+    function submitWarmup() {
+      const a = document.getElementById('wu-1').value.trim();
+      const b = document.getElementById('wu-2').value.trim();
+      const c = document.getElementById('wu-3').value.trim();
+      const fb = document.getElementById('warmup-fb');
+      if (!a || !b || !c) {
+        fb.className = 'feedback-banner show err';
+        fb.textContent = 'Almost there! Fill in all 3 Time Capsule boxes before launching!';
+        return;
+      }
+      fb.className = 'feedback-banner show ok';
+      fb.innerHTML = `🚀 <strong>Mission Launched!</strong> Great future thinking, Explorer!<br>• Prediction: <em>"${a}"</em><br>• Plan: <em>"${b}"</em><br>• Arrangement: <em>"${c}"</em>`;
+      if (!state.warmupDone) {
+        state.warmupDone = true;
+        awardPoints(15, 'warmup');
+      }
+    }
+
+    /* =====================================================================
+       MISSION MINI-PRACTICES (4 QUESTIONS EACH)
+       ===================================================================== */
+    const missionData = {
+      m1: {
+        badgeName: '🚀 Future Explorer',
+        questions: [
+          { q: '1. "Oh no! I dropped my books." — "Don\'t worry, I _____ you!"', opts: ['will help', 'am helping', 'helps', 'going to help'], ans: 0, exp: 'Spontaneous offer made right now → WILL + base verb ("will help").' },
+          { q: '2. I think people _____ on Mars in the year 2100.', opts: ['lives', 'will live', 'are living', 'going to live'], ans: 1, exp: '"I think..." signals a future opinion/prediction → WILL ("will live").' },
+          { q: '3. Choose the correct negative sentence:', opts: ['She won\'t travels tomorrow.', 'She doesn\'t will travel.', 'She won\'t travel tomorrow.', 'She not will travel.'], ans: 2, exp: 'After won\'t, always use the base verb without -s ("won\'t travel").' },
+          { q: '4. "_____ you come to my birthday party?" — "Yes, I will!"', opts: ['Do', 'Are', 'Will', 'Going'], ans: 2, exp: 'Questions with WILL start with: Will + subject + base verb.' }
+        ]
+      },
+      m2: {
+        badgeName: '🔮 Prediction Master',
+        questions: [
+          { q: '1. Look at those black clouds! It _____ soon.', opts: ['will rains', 'is going to rain', 'rains', 'are going to rain'], ans: 1, exp: 'Visible evidence right now (black clouds) → is going to rain.' },
+          { q: '2. I have already decided: I _____ my room this afternoon.', opts: ['am going to clean', 'cleans', 'will cleaning', 'is going to clean'], ans: 0, exp: 'Personal plan/intention decided before speaking → I am going to clean.' },
+          { q: '3. Watch out! That glass is on the edge—it _____!', opts: ['falls', 'is going to fall', 'will falling', 'are going to fall'], ans: 1, exp: 'Present evidence (on the edge) → is going to fall.' },
+          { q: '4. "_____ they going to visit Grandma next Sunday?"', opts: ['Is', 'Do', 'Are', 'Will'], ans: 2, exp: 'With "they", use "Are": Are they going to visit...?' }
+        ]
+      },
+      m3: {
+        badgeName: '📅 Arrangement Expert',
+        questions: [
+          { q: '1. It\'s in my calendar! I _____ the dentist tomorrow at 4 p.m.', opts: ['am seeing', 'sees', 'will seeing', 'going to see'], ans: 0, exp: 'Confirmed appointment with time → Present Continuous ("am seeing").' },
+          { q: '2. We _____ a big pizza party on Saturday night.', opts: ['has', 'are having', 'is having', 'will having'], ans: 1, exp: 'Organized social event with a specific day → are having.' },
+          { q: '3. She _____ next weekend because she has homework.', opts: ['isn\'t travelling', 'doesn\'t travelling', 'aren\'t travelling', 'won\'t travelling'], ans: 0, exp: 'Negative Present Continuous for "she": isn\'t travelling.' },
+          { q: '4. _____ you playing basketball with Tom after school?', opts: ['Do', 'Will', 'Are', 'Is'], ans: 2, exp: 'Question about an arranged activity with Tom → Are you playing...?' }
+        ]
+      },
+      m4: {
+        badgeName: '⏰ Schedule Genius',
+        questions: [
+          { q: '1. Hurry up! The school bus _____ at 7:30 a.m.', opts: ['leave', 'is leaving', 'leaves', 'going to leave'], ans: 2, exp: 'Fixed transport timetable + singular subject ("The bus") → leaves.' },
+          { q: '2. What time _____ the movie begin tonight?', opts: ['do', 'does', 'is', 'will'], ans: 1, exp: 'Cinema schedule question with singular "the movie" → What time does... begin?' },
+          { q: '3. Our summer holidays _____ on June 20th.', opts: ['starts', 'start', 'starting', 'is starting'], ans: 1, exp: 'Official calendar date + plural subject ("holidays") → start.' },
+          { q: '4. The plane _____ until 10:00 p.m.', opts: ['don\'t arrive', 'isn\'t arrive', 'doesn\'t arrive', 'won\'t arrives'], ans: 2, exp: 'Negative Present Simple timetable for "The plane" → doesn\'t arrive.' }
+        ]
+      }
+    };
+
+    function renderMissionPractice(mKey) {
+      const container = document.getElementById(`${mKey}-practice`);
+      const m = missionData[mKey];
+      let html = '';
+      m.questions.forEach((item, idx) => {
+        html += `
+          <div class="quiz-box" id="${mKey}-q-${idx}">
+            <div class="q-prompt">${item.q}</div>
+            <div class="options-grid">
+              ${item.opts.map((opt, oIdx) => `
+                <button class="opt-btn" onclick="checkMissionOpt('${mKey}', ${idx}, ${oIdx}, this)">${opt}</button>
+              `).join('')}
+            </div>
+            <div class="feedback-banner" id="${mKey}-fb-${idx}"></div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    const missionProgress = { m1: new Set(), m2: new Set(), m3: new Set(), m4: new Set() };
+
+    function checkMissionOpt(mKey, qIdx, oIdx, btnEl) {
+      const item = missionData[mKey].questions[qIdx];
+      const box = document.getElementById(`${mKey}-q-${qIdx}`);
+      const fb = document.getElementById(`${mKey}-fb-${qIdx}`);
+      const buttons = box.querySelectorAll('.opt-btn');
+
+      if (oIdx === item.ans) {
+        buttons.forEach(b => b.disabled = true);
+        btnEl.classList.add('correct');
+        fb.className = 'feedback-banner show ok';
+        fb.innerHTML = `✅ Excellent job! ${item.exp}`;
+        awardPoints(10, `${mKey}-${qIdx}`);
+        missionProgress[mKey].add(qIdx);
+        if (missionProgress[mKey].size === missionData[mKey].questions.length) {
+          unlockBadge(mKey, missionData[mKey].badgeName);
+        }
+      } else {
+        btnEl.classList.add('wrong');
+        btnEl.disabled = true;
+        fb.className = 'feedback-banner show err';
+        fb.innerHTML = `🤔 Think again! ${item.exp}`;
+        resetStreak();
+      }
+    }
+
+    ['m1', 'm2', 'm3', 'm4'].forEach(renderMissionPractice);
+
+    /* =====================================================================
+       6 INTERACTIVE GAMES DATA & ENGINES
+       ===================================================================== */
+
+    // GAME 1: FUTURE GRAMMAR DETECTIVE (10 MCQs)
+    const g1Questions = [
+      { s: 'The train to London leaves at 6:45 a.m. tomorrow.', ans: 'PRESENT SIMPLE', exp: 'Official train timetable → Present Simple.' },
+      { s: 'Look at that boy on the skateboard! He is going to fall!', ans: 'GOING TO', exp: 'Prediction based on visible evidence right now → Going to.' },
+      { s: 'I think humans will build cities under the ocean.', ans: 'WILL', exp: 'General prediction/opinion with "I think" → Will.' },
+      { s: 'We are meeting our cousins at the airport at 3 p.m.', ans: 'PRESENT CONTINUOUS', exp: 'Arranged event with specific people and time → Present Continuous.' },
+      { s: '"It\'s cold in here." — "I will close the window."', ans: 'WILL', exp: 'Spontaneous decision made at the moment of speaking → Will.' },
+      { s: 'I have saved my pocket money because I am going to buy a bike.', ans: 'GOING TO', exp: 'Prior intention/plan already decided → Going to.' },
+      { s: 'School finishes at 2:30 p.m. on Fridays.', ans: 'PRESENT SIMPLE', exp: 'Fixed school schedule → Present Simple.' },
+      { s: 'She is having her piano lesson tomorrow at 5 o\'clock.', ans: 'PRESENT CONTINUOUS', exp: 'Scheduled personal appointment on a calendar → Present Continuous.' },
+      { s: 'I promise I won\'t tell anyone your secret!', ans: 'WILL', exp: 'A promise → Will / Won\'t.' },
+      { s: 'They are going to paint their bedroom blue next weekend.', ans: 'GOING TO', exp: 'Personal plan/intention for next weekend → Going to.' }
+    ];
+
+    // GAME 2: COMPLETE THE FUTURE (10 Fill-in-the-blank)
+    const g2Questions = [
+      { prompt: '1. (WILL / affirmative) I think Sarah ________ (win) the singing contest.', answers: ['will win', '\'ll win'], exp: 'Prediction with "I think" → will win.' },
+      { prompt: '2. (GOING TO / affirmative) Look at the sky! It ________ (snow) soon.', answers: ['is going to snow', '\'s going to snow'], exp: 'Evidence in the sky + "It" → is going to snow.' },
+      { prompt: '3. (PRESENT CONTINUOUS / affirmative) We ________ (visit) the science museum tomorrow morning.', answers: ['are visiting', '\'re visiting'], exp: 'Arranged trip with "We" → are visiting.' },
+      { prompt: '4. (PRESENT SIMPLE / affirmative) The plane ________ (arrive) at 11:20 p.m.', answers: ['arrives'], exp: 'Timetable + singular "The plane" → arrives.' },
+      { prompt: '5. (WILL / negative) Don\'t worry, I ________ (not / forget) my umbrella.', answers: ['won\'t forget', 'will not forget'], exp: 'Promise in negative → won\'t forget.' },
+      { prompt: '6. (GOING TO / negative) He ________ (not / play) football because his leg hurts.', answers: ['isn\'t going to play', 'is not going to play', '\'s not going to play'], exp: 'Negative with "He" → isn\'t going to play.' },
+      { prompt: '7. (PRESENT CONTINUOUS / question) ________ you ________ (come) to Leo\'s party tonight? (Type: Are ... coming)', answers: ['are coming', 'are you coming'], exp: 'Arrangement question → Are you coming...?' },
+      { prompt: '8. (PRESENT SIMPLE / question) What time ________ the movie ________ (start)? (Type: does ... start)', answers: ['does start', 'does the movie start'], exp: 'Schedule question → does the movie start?' },
+      { prompt: '9. (WILL / spontaneous) "The phone is ringing!" — "I ________ (get) it!"', answers: ['will get', '\'ll get'], exp: 'Instant decision → will get.' },
+      { prompt: '10. (GOING TO / plan) They ________ (study) Spanish next year.', answers: ['are going to study', '\'re going to study'], exp: 'Future plan with "They" → are going to study.' }
+    ];
+
+    // GAME 3: TIME MACHINE – SORT IT OUT! (12 Sentences)
+    const g3Items = [
+      { id: 's1', text: 'I promise I will help you.', cat: 'will' },
+      { id: 's2', text: 'Maybe it will snow tomorrow.', cat: 'will' },
+      { id: 's3', text: 'I\'m thirsty. I will drink water.', cat: 'will' },
+      { id: 's4', text: 'I am going to learn guitar this year.', cat: 'going' },
+      { id: 's5', text: 'Look! That car is going to crash!', cat: 'going' },
+      { id: 's6', text: 'We are going to bake a cake later.', cat: 'going' },
+      { id: 's7', text: 'I am meeting Sam at 4 p.m.', cat: 'cont' },
+      { id: 's8', text: 'They are flying to Paris on Monday.', cat: 'cont' },
+      { id: 's9', text: 'She is seeing the doctor tomorrow.', cat: 'cont' },
+      { id: 's10', text: 'The train leaves at 8:00 a.m.', cat: 'simp' },
+      { id: 's11', text: 'School starts next Monday.', cat: 'simp' },
+      { id: 's12', text: 'The concert begins at 7:30 p.m.', cat: 'simp' }
+    ];
+
+    // GAME 4: SPOT THE MISTAKE (8 Sentences)
+    const g4Questions = [
+      { wrong: 'She will goes to school tomorrow.', fix: ['she will go to school tomorrow', 'she will go to school tomorrow.'], hint: 'After "will", use the base verb without -es!' },
+      { wrong: 'I am going visit my grandmother.', fix: ['i am going to visit my grandmother', 'i am going to visit my grandmother.', 'i\'m going to visit my grandmother', 'i\'m going to visit my grandmother.'], hint: 'Don\'t forget "to" between "going" and the verb!' },
+      { wrong: 'The train leaving at 8 tomorrow.', fix: ['the train leaves at 8 tomorrow', 'the train leaves at 8 tomorrow.'], hint: 'Timetables use Present Simple: "leaves".' },
+      { wrong: 'They is meeting us tonight.', fix: ['they are meeting us tonight', 'they are meeting us tonight.', 'they\'re meeting us tonight', 'they\'re meeting us tonight.'], hint: '"They" goes with "are", not "is"!' },
+      { wrong: 'Look at those clouds! It will raining.', fix: ['look at those clouds! it is going to rain', 'look at those clouds! it is going to rain.', 'it is going to rain', 'it is going to rain.'], hint: 'Visible weather evidence uses "is going to rain".' },
+      { wrong: 'Will you playing football tomorrow?', fix: ['are you playing football tomorrow', 'are you playing football tomorrow?'], hint: 'Use "Are" (not "Will") with verb-ing!' },
+      { wrong: 'The movie begin at 6 p.m.', fix: ['the movie begins at 6 p.m.', 'the movie begins at 6 p.m', 'the movie begins at 6 pm', 'the movie begins at 6 pm.'], hint: 'Add -s to the verb for singular "The movie" in Present Simple!' },
+      { wrong: 'He won\'t comes to the party.', fix: ['he won\'t come to the party', 'he won\'t come to the party.', 'he will not come to the party', 'he will not come to the party.'], hint: 'After "won\'t", use the base verb "come"!' }
+    ];
+
+    // GAME 5: BUILD THE SENTENCE (8 Scrambled Challenges)
+    const g5Questions = [
+      { words: ['robots', 'think', 'teachers.', 'I', 'will', 'help'], target: 'I think robots will help teachers.' },
+      { words: ['going', 'tonight.', 'am', 'English', 'to', 'I', 'study'], target: 'I am going to study English tonight.' },
+      { words: ['at', 'friends', '5 p.m.', 'meeting', 'am', 'I', 'my'], target: 'I am meeting my friends at 5 p.m.' },
+      { words: ['leaves', '8:30', 'The', 'at', 'tomorrow.', 'train'], target: 'The train leaves at 8:30 tomorrow.' },
+      { words: ['play', 'us?', 'you', 'with', 'Will'], target: 'Will you play with us?' },
+      { words: ['going', 'rain.', 'It', 'to', 'is'], target: 'It is going to rain.' },
+      { words: ['having', 'Saturday.', 'We', 'a', 'party', 'are', 'on'], target: 'We are having a party on Saturday.' },
+      { words: ['starts', '7:00 a.m.', 'School', 'at', 'Monday.', 'on'], target: 'School starts at 7:00 a.m. on Monday.' }
+    ];
+
+    // GAME 6: THE ULTIMATE FUTURE QUIZ (15 Mixed Questions)
+    const g6Questions = [
+      { q: '1. [Context] Your friend carries heavy bags. You say: "I _____ you!"', opts: ['will help', 'am helping', 'helps', 'going to help'], ans: 0, exp: 'Instant offer → will help.' },
+      { q: '2. [Schedule] What time _____ the museum open tomorrow?', opts: ['is', 'does', 'will', 'are'], ans: 1, exp: 'Official opening schedule → does... open.' },
+      { q: '3. [Evidence] Watch out! You _____ drop your phone!', opts: ['will', 'are going to', 'are', 'do'], ans: 1, exp: 'Visible evidence right now → are going to.' },
+      { q: '4. [Arrangement] Tom and I _____ tennis at 4 p.m. today.', opts: ['play', 'are playing', 'will playing', 'going to play'], ans: 1, exp: 'Confirmed arrangement with person & time → are playing.' },
+      { q: '5. [Error Check] Which sentence is 100% CORRECT?', opts: ['She will goes home.', 'They are going visit Spain.', 'The bus leaves at 9.', 'He is play tomorrow.'], ans: 2, exp: '"The bus leaves at 9" is correct Present Simple timetable.' },
+      { q: '6. [Opinion] Maybe we _____ flying cars in 2050.', opts: ['have', 'will have', 'are having', 'going to have'], ans: 1, exp: '"Maybe" + distant prediction → will have.' },
+      { q: '7. [Plan] Why did you buy paint? — Because I _____ my bike!', opts: ['will paint', 'am going to paint', 'paint', 'paints'], ans: 1, exp: 'Prior plan/intention → am going to paint.' },
+      { q: '8. [Negative] The plane _____ until midnight.', opts: ['doesn\'t arrive', 'don\'t arrive', 'isn\'t arrive', 'won\'t arrives'], ans: 0, exp: 'Timetable negative for singular "The plane" → doesn\'t arrive.' },
+      { q: '9. [Question] _____ she going to join our science club?', opts: ['Does', 'Will', 'Is', 'Are'], ans: 2, exp: 'With "she" + "going to", use "Is".' },
+      { q: '10. [Arrangement] We _____ to Italy next week—here are our tickets!', opts: ['fly', 'are flying', 'will flying', 'flies'], ans: 1, exp: 'Tickets booked = confirmed arrangement → are flying.' },
+      { q: '11. [Promise] I promise I _____ late again!', opts: ['won\'t be', 'am not being', 'don\'t be', 'not will be'], ans: 0, exp: 'Promise → won\'t be.' },
+      { q: '12. [Timetable] Our English class _____ at 10:15 a.m.', opts: ['begin', 'begins', 'beginning', 'going to begin'], ans: 1, exp: 'School timetable + singular "class" → begins.' },
+      { q: '13. [Error Check] Fix: "We is going to watch a film."', opts: ['We are going to watch a film.', 'We will going to watch a film.', 'We going to watch a film.', 'We am going to watch a film.'], ans: 0, exp: '"We" requires "are": We are going to watch...' },
+      { q: '14. [Spontaneous] "Which ice cream do you want?" — "Hmm, I _____ chocolate!"', opts: ['am having', 'will have', 'have', 'going to have'], ans: 1, exp: 'Decision made at the counter right now → will have.' },
+      { q: '15. [Use Identification] "I am meeting Ana at the library at 3." expresses:', opts: ['A fixed train timetable', 'An organized future arrangement', 'A spontaneous decision', 'A weather prediction'], ans: 1, exp: 'Meeting someone at a set time/place = organized future arrangement.' }
+    ];
+
+    /* Render Active Game */
+    let activeGame = 1;
+    let selectedDragCard = null;
+    const g5State = {};
+
+    function openGame(num, btnEl) {
+      activeGame = num;
+      document.querySelectorAll('.game-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderGame(num);
+    }
+
+    function renderGame(num) {
+      const stage = document.getElementById('game-stage');
+
+      if (num === 1) {
+        let html = `<h2>🕵️ Game 1: Future Grammar Detective (10 Questions)</h2>
+                    <p style="margin-bottom:14px;">Read each clue sentence and select the correct future structure!</p>`;
+        g1Questions.forEach((item, idx) => {
+          const opts = ['WILL', 'GOING TO', 'PRESENT CONTINUOUS', 'PRESENT SIMPLE'];
+          html += `
+            <div class="quiz-box" id="g1-q-${idx}">
+              <div class="q-prompt">${idx + 1}. "${item.s}"</div>
+              <div class="options-grid">
+                ${opts.map(o => `<button class="opt-btn" onclick="checkG1(${idx}, '${o}', this)">${o}</button>`).join('')}
+              </div>
+              <div class="feedback-banner" id="g1-fb-${idx}"></div>
+            </div>`;
+        });
+        html += `<div style="margin-top:16px;"><button class="btn btn-outline" onclick="renderGame(1)">🔄 Retry Game 1</button></div>`;
+        stage.innerHTML = html;
+      }
+
+      else if (num === 2) {
+        let html = `<h2>✍️ Game 2: Complete the Future (10 Questions)</h2>
+                    <p style="margin-bottom:14px;">Type the correct verb form in the blank and click <strong>Check</strong>!</p>`;
+        g2Questions.forEach((item, idx) => {
+          html += `
+            <div class="quiz-box" id="g2-q-${idx}">
+              <div class="q-prompt">${item.prompt}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                <input type="text" class="text-input" id="g2-in-${idx}" placeholder="Type verb form..." />
+                <button class="btn btn-primary" onclick="checkG2(${idx})">Check Answer</button>
+              </div>
+              <div class="feedback-banner" id="g2-fb-${idx}"></div>
+            </div>`;
+        });
+        html += `<div style="margin-top:16px;"><button class="btn btn-outline" onclick="renderGame(2)">🔄 Retry Game 2</button></div>`;
+        stage.innerHTML = html;
+      }
+
+      else if (num === 3) {
+        stage.innerHTML = `
+          <h2>⏳ Game 3: Time Machine – Sort It Out! (12 Sentences)</h2>
+          <p style="margin-bottom:12px;"><strong>Drag and drop</strong> each sentence card into its matching time category—or <strong>click a card</strong> and then <strong>click a category box</strong>!</p>
+          <div class="sort-pool" id="g3-pool">
+            ${g3Items.map(it => `
+              <div class="drag-card" draggable="true" id="${it.id}" data-cat="${it.cat}"
+                   ondragstart="dragStart(event)" onclick="selectCard(this)">${it.text}</div>
+            `).join('')}
+          </div>
+          <div class="drop-zones">
+            <div class="drop-zone" data-zone="will" ondragover="allowDrop(event)" ondrop="dropCard(event, 'will')" onclick="placeSelected('will', this)">
+              <h4>🤖 Predictions &amp; Spontaneous Decisions</h4>
+            </div>
+            <div class="drop-zone" data-zone="going" ondragover="allowDrop(event)" ondrop="dropCard(event, 'going')" onclick="placeSelected('going', this)">
+              <h4>🎯 Plans &amp; Intentions / Evidence</h4>
+            </div>
+            <div class="drop-zone" data-zone="cont" ondragover="allowDrop(event)" ondrop="dropCard(event, 'cont')" onclick="placeSelected('cont', this)">
+              <h4>📅 Future Arrangements</h4>
+            </div>
+            <div class="drop-zone" data-zone="simp" ondragover="allowDrop(event)" ondrop="dropCard(event, 'simp')" onclick="placeSelected('simp', this)">
+              <h4>⏰ Fixed Schedules</h4>
+            </div>
+          </div>
+          <div style="margin-top:16px; display:flex; gap:10px;">
+            <button class="btn btn-turquoise" onclick="checkG3()">✅ Check All Sorted Cards</button>
+            <button class="btn btn-outline" onclick="renderGame(3)">🔄 Reset Time Machine</button>
+          </div>
+          <div class="feedback-banner" id="g3-fb"></div>
+        `;
+      }
+
+      else if (num === 4) {
+        let html = `<h2>🚨 Game 4: Spot the Mistake! (8 Sentences)</h2>
+                    <p style="margin-bottom:14px;">Each sentence has a grammar bug! Type the <strong>corrected full sentence</strong> below.</p>`;
+        g4Questions.forEach((item, idx) => {
+          html += `
+            <div class="quiz-box">
+              <div class="q-prompt" style="color:var(--red);">❌ ${idx + 1}. "${item.wrong}"</div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                <input type="text" class="text-input" style="flex:1; min-width:260px;" id="g4-in-${idx}" placeholder="Write the corrected sentence..." />
+                <button class="btn btn-purple" onclick="checkG4(${idx})">Fix Bug</button>
+              </div>
+              <div class="feedback-banner" id="g4-fb-${idx}"></div>
+            </div>`;
+        });
+        html += `<div style="margin-top:16px;"><button class="btn btn-outline" onclick="renderGame(4)">🔄 Retry Game 4</button></div>`;
+        stage.innerHTML = html;
+      }
+
+      else if (num === 5) {
+        let html = `<h2>🧩 Game 5: Future Challenge – Build the Sentence (8 Challenges)</h2>
+                    <p style="margin-bottom:14px;">Click the scrambled word tiles in the right order to build each sentence!</p>`;
+        g5Questions.forEach((item, idx) => {
+          g5State[idx] = [];
+          html += `
+            <div class="quiz-box">
+              <div class="q-header"><span>Challenge ${idx + 1} of 8</span></div>
+              <div class="sentence-slot" id="g5-slot-${idx}"></div>
+              <div class="word-bank" id="g5-bank-${idx}">
+                ${item.words.map((w, wIdx) => `<span class="word-tile" id="g5-w-${idx}-${wIdx}" onclick="pickWord(${idx}, ${wIdx}, '${w.replace(/'/g, "\\'")}')">${w}</span>`).join('')}
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button class="btn btn-primary" onclick="checkG5(${idx})">Check Sentence</button>
+                <button class="btn btn-outline" onclick="resetG5(${idx})">Clear</button>
+              </div>
+              <div class="feedback-banner" id="g5-fb-${idx}"></div>
+            </div>`;
+        });
+        stage.innerHTML = html;
+      }
+
+      else if (num === 6) {
+        let html = `<h2>⚡ Game 6: The Ultimate Future Quiz (15 Mixed Questions)</h2>
+                    <p style="margin-bottom:14px;">Test every skill together! Click the best answer for each challenge.</p>`;
+        g6Questions.forEach((item, idx) => {
+          html += `
+            <div class="quiz-box" id="g6-q-${idx}">
+              <div class="q-prompt">${item.q}</div>
+              <div class="options-grid">
+                ${item.opts.map((o, oIdx) => `<button class="opt-btn" onclick="checkG6(${idx}, ${oIdx}, this)">${o}</button>`).join('')}
+              </div>
+              <div class="feedback-banner" id="g6-fb-${idx}"></div>
+            </div>`;
+        });
+        html += `<div style="margin-top:16px;"><button class="btn btn-outline" onclick="renderGame(6)">🔄 Retry Ultimate Quiz</button></div>`;
+        stage.innerHTML = html;
+      }
+    }
+
+    /* Game 1 Logic */
+    const g1Solved = new Set();
+    function checkG1(idx, choice, btn) {
+      const item = g1Questions[idx];
+      const box = document.getElementById(`g1-q-${idx}`);
+      const fb = document.getElementById(`g1-fb-${idx}`);
+      if (choice === item.ans) {
+        box.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+        btn.classList.add('correct');
+        fb.className = 'feedback-banner show ok';
+        fb.textContent = `🎉 Spot on! ${item.exp}`;
+        awardPoints(10, `g1-${idx}`);
+        g1Solved.add(idx);
+        if (g1Solved.size === g1Questions.length) { state.gamesCompleted.g1 = true; updateHUD(); }
+      } else {
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        fb.className = 'feedback-banner show err';
+        fb.textContent = `Think again! ${item.exp}`;
+        resetStreak();
+      }
+    }
+
+    /* Game 2 Logic */
+    const g2Solved = new Set();
+    function checkG2(idx) {
+      const item = g2Questions[idx];
+      const val = document.getElementById(`g2-in-${idx}`).value.trim().toLowerCase().replace(/\s+/g, ' ');
+      const fb = document.getElementById(`g2-fb-${idx}`);
+      if (item.answers.includes(val)) {
+        fb.className = 'feedback-banner show ok';
+        fb.textContent = `✅ Excellent job! ${item.exp}`;
+        awardPoints(10, `g2-${idx}`);
+        g2Solved.add(idx);
+        if (g2Solved.size === g2Questions.length) { state.gamesCompleted.g2 = true; updateHUD(); }
+      } else {
+        fb.className = 'feedback-banner show err';
+        fb.textContent = `Almost there! Hint: ${item.exp}`;
+        resetStreak();
+      }
+    }
+
+    /* Game 3 Drag & Click-to-Sort Logic */
+    function dragStart(ev) {
+      ev.dataTransfer.setData('text/plain', ev.target.id);
+    }
+    function allowDrop(ev) { ev.preventDefault(); }
+    function dropCard(ev, zoneCat) {
+      ev.preventDefault();
+      const id = ev.dataTransfer.getData('text/plain');
+      const card = document.getElementById(id);
+      const zone = ev.currentTarget;
+      if (card && zone) zone.appendChild(card);
+    }
+    function selectCard(cardEl) {
+      document.querySelectorAll('.drag-card').forEach(c => c.classList.remove('selected'));
+      selectedDragCard = cardEl;
+      cardEl.classList.add('selected');
+    }
+    function placeSelected(zoneCat, zoneEl) {
+      if (selectedDragCard) {
+        zoneEl.appendChild(selectedDragCard);
+        selectedDragCard.classList.remove('selected');
+        selectedDragCard = null;
+      }
+    }
+    function checkG3() {
+      const fb = document.getElementById('g3-fb');
+      const poolCount = document.getElementById('g3-pool').querySelectorAll('.drag-card').length;
+      if (poolCount > 0) {
+        fb.className = 'feedback-banner show err';
+        fb.textContent = `You still have ${poolCount} card(s) left in the top box! Sort all 12 sentences first.`;
+        return;
+      }
+      let correct = 0;
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        const zCat = zone.dataset.zone;
+        zone.querySelectorAll('.drag-card').forEach(card => {
+          if (card.dataset.cat === zCat) {
+            card.style.borderColor = '#10B981';
+            card.style.background = '#D1FAE5';
+            correct++;
+            awardPoints(10, `g3-${card.id}`);
+          } else {
+            card.style.borderColor = '#EF4444';
+            card.style.background = '#FEE2E2';
+          }
+        });
+      });
+      if (correct === 12) {
+        fb.className = 'feedback-banner show ok';
+        fb.textContent = '🎉 Mission Accomplished! All 12 sentences sorted into the right timeline zone!';
+        state.gamesCompleted.g3 = true;
+        updateHUD();
+      } else {
+        fb.className = 'feedback-banner show err';
+        fb.textContent = `You got ${correct} out of 12 right! Move the red cards to a different zone and check again.`;
+        resetStreak();
+      }
+    }
+
+    /* Game 4 Logic */
+    const g4Solved = new Set();
+    function checkG4(idx) {
+      const item = g4Questions[idx];
+      const val = document.getElementById(`g4-in-${idx}`).value.trim().toLowerCase().replace(/\s+/g, ' ');
+      const fb = document.getElementById(`g4-fb-${idx}`);
+      if (item.fix.includes(val)) {
+        fb.className = 'feedback-banner show ok';
+        fb.textContent = '✅ Bug squashed! Great grammar detective work!';
+        awardPoints(10, `g4-${idx}`);
+        g4Solved.add(idx);
+        if (g4Solved.size === g4Questions.length) { state.gamesCompleted.g4 = true; updateHUD(); }
+      } else {
+        fb.className = 'feedback-banner show err';
+        fb.textContent = `Think again! ${item.hint}`;
+        resetStreak();
+      }
+    }
+
+    /* Game 5 Word Builder Logic */
+    const g5Solved = new Set();
+    function pickWord(qIdx, wIdx, word) {
+      const tile = document.getElementById(`g5-w-${qIdx}-${wIdx}`);
+      if (tile.style.display === 'none') return;
+      tile.style.display = 'none';
+      g5State[qIdx].push({ wIdx, word });
+      renderG5Slot(qIdx);
+    }
+    function removeWord(qIdx, pos) {
+      const removed = g5State[qIdx].splice(pos, 1)[0];
+      const tile = document.getElementById(`g5-w-${qIdx}-${removed.wIdx}`);
+      if (tile) tile.style.display = 'inline-block';
+      renderG5Slot(qIdx);
+    }
+    function renderG5Slot(qIdx) {
+      const slot = document.getElementById(`g5-slot-${qIdx}`);
+      slot.innerHTML = g5State[qIdx].map((obj, pos) =>
+        `<span class="word-tile" onclick="removeWord(${qIdx}, ${pos})">${obj.word}</span>`
+      ).join('');
+    }
+    function resetG5(qIdx) {
+      g5State[qIdx] = [];
+      document.getElementById(`g5-slot-${qIdx}`).innerHTML = '';
+      document.getElementById(`g5-bank-${qIdx}`).querySelectorAll('.word-tile').forEach(t => t.style.display = 'inline-block');
+      document.getElementById(`g5-fb-${qIdx}`).className = 'feedback-banner';
+    }
+    function checkG5(qIdx) {
+      const built = g5State[qIdx].map(o => o.word).join(' ');
+      const target = g5Questions[qIdx].target;
+      const fb = document.getElementById(`g5-fb-${qIdx}`);
+      if (built === target) {
+        fb.className = 'feedback-banner show ok';
+        fb.textContent = `🎉 Perfect sentence: "${target}"`;
+        awardPoints(10, `g5-${qIdx}`);
+        g5Solved.add(qIdx);
+        if (g5Solved.size === g5Questions.length) { state.gamesCompleted.g5 = true; updateHUD(); }
+      } else {
+        fb.className = 'feedback-banner show err';
+        fb.textContent = `You're getting closer! Check word order (Subject + Auxiliary + Verb + Rest).`;
+        resetStreak();
+      }
+    }
+
+    /* Game 6 Logic */
+    const g6Solved = new Set();
+    function checkG6(idx, oIdx, btn) {
+      const item = g6Questions[idx];
+      const box = document.getElementById(`g6-q-${idx}`);
+      const fb = document.getElementById(`g6-fb-${idx}`);
+      if (oIdx === item.ans) {
+        box.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+        btn.classList.add('correct');
+        fb.className = 'feedback-banner show ok';
+        fb.textContent = `✅ Excellent! ${item.exp}`;
+        awardPoints(10, `g6-${idx}`);
+        g6Solved.add(idx);
+        if (g6Solved.size === g6Questions.length) { state.gamesCompleted.g6 = true; updateHUD(); }
+      } else {
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        fb.className = 'feedback-banner show err';
+        fb.textContent = `Think again! ${item.exp}`;
+        resetStreak();
+      }
+    }
+
+    // Initialize Game 1
+    renderGame(1);
+
+    /* =====================================================================
+       FINAL ASSESSMENT (20 QUESTIONS: 5 PER STRUCTURE)
+       ===================================================================== */
+    const examQuestions = [
+      // WILL (5)
+      { cat: 'WILL', q: '1. I believe students _____ digital tablets instead of heavy books in the future.', opts: ['use', 'will use', 'are using', 'going to use'], ans: 1 },
+      { cat: 'WILL', q: '2. "Someone is knocking at the door!" — "I _____ who it is."', opts: ['will check', 'am checking', 'checks', 'going to check'], ans: 0 },
+      { cat: 'WILL', q: '3. Don\'t worry, Mom! We _____ late for dinner.', opts: ['won\'t be', 'aren\'t being', 'don\'t be', 'not will be'], ans: 0 },
+      { cat: 'WILL', q: '4. _____ you help me carry these science posters?', opts: ['Are', 'Do', 'Will', 'Going'], ans: 2 },
+      { cat: 'WILL', q: '5. Which situation uses WILL?', opts: ['A train timetable', 'A spontaneous decision made now', 'An arranged party with invitations', 'A plan decided last week'], ans: 1 },
+
+      // GOING TO (5)
+      { cat: 'GOING TO', q: '6. Look at that boy running with a full glass of juice! He _____ spill it!', opts: ['will', 'is going to', 'spills', 'are going to'], ans: 1 },
+      { cat: 'GOING TO', q: '7. My sister has decided: she _____ medicine at university.', opts: ['is going to study', 'studies', 'will studying', 'are going to study'], ans: 0 },
+      { cat: 'GOING TO', q: '8. We _____ watch TV tonight because we have a big test tomorrow.', opts: ['aren\'t going to', 'isn\'t going to', 'don\'t going to', 'won\'t going to'], ans: 0 },
+      { cat: 'GOING TO', q: '9. _____ your cousins going to visit you during the holidays?', opts: ['Is', 'Do', 'Are', 'Will'], ans: 2 },
+      { cat: 'GOING TO', q: '10. "Look at those dark clouds! It is going to rain." uses GOING TO because of:', opts: ['An official timetable', 'Present visible evidence', 'A spontaneous promise', 'A fixed calendar meeting'], ans: 1 },
+
+      // PRESENT CONTINUOUS (5)
+      { cat: 'PRESENT CONTINUOUS', q: '11. I _____ my dentist tomorrow morning at 9:30 a.m.', opts: ['am seeing', 'see', 'will seeing', 'sees'], ans: 0 },
+      { cat: 'PRESENT CONTINUOUS', q: '12. They _____ a big family barbecue on Sunday afternoon.', opts: ['has', 'are having', 'is having', 'going to have'], ans: 1 },
+      { cat: 'PRESENT CONTINUOUS', q: '13. Leo _____ to Madrid next week—his trip was cancelled.', opts: ['isn\'t flying', 'doesn\'t flying', 'aren\'t flying', 'won\'t flying'], ans: 0 },
+      { cat: 'PRESENT CONTINUOUS', q: '14. _____ you meeting Emma at the shopping mall after school?', opts: ['Do', 'Will', 'Are', 'Is'], ans: 2 },
+      { cat: 'PRESENT CONTINUOUS', q: '15. Which sentence describes an organized future arrangement?', opts: ['The train leaves at 6.', 'I am playing tennis with Mia at 5 p.m.', 'Maybe it will rain.', 'I think robots will clean houses.'], ans: 1 },
+
+      // PRESENT SIMPLE (5)
+      { cat: 'PRESENT SIMPLE', q: '16. The morning train to Oxford _____ at 7:15 a.m.', opts: ['leave', 'leaves', 'is leaving', 'going to leave'], ans: 1 },
+      { cat: 'PRESENT SIMPLE', q: '17. Our school term _____ on September 1st.', opts: ['begin', 'begins', 'beginning', 'are beginning'], ans: 1 },
+      { cat: 'PRESENT SIMPLE', q: '18. What time _____ the concert start tonight?', opts: ['do', 'does', 'is', 'are'], ans: 1 },
+      { cat: 'PRESENT SIMPLE', q: '19. The museum _____ until 10:00 a.m. on Sundays.', opts: ['doesn\'t open', 'don\'t open', 'isn\'t open', 'won\'t opens'], ans: 0 },
+      { cat: 'PRESENT SIMPLE', q: '20. Why do we say "The movie starts at 8 p.m."?', opts: ['It is a spontaneous offer', 'It is a fixed official schedule/timetable', 'It is a personal prediction', 'It is visible weather evidence'], ans: 1 }
+    ];
+
+    const examAnswers = {};
+
+    function renderExam() {
+      const stage = document.getElementById('exam-stage');
+      let html = `<h2>📝 20-Question Final Assessment</h2>
+                  <p style="margin-bottom:14px;">Select one answer for each question, then click <strong>Submit Final Assessment</strong> to view your score and personalized study report!</p>`;
+      examQuestions.forEach((item, idx) => {
+        html += `
+          <div class="quiz-box" id="ex-q-${idx}">
+            <div class="q-prompt">${item.q}</div>
+            <div class="options-grid">
+              ${item.opts.map((o, oIdx) => `
+                <button class="opt-btn" id="ex-opt-${idx}-${oIdx}" onclick="selectExamOpt(${idx}, ${oIdx})">${o}</button>
+              `).join('')}
+            </div>
+          </div>`;
+      });
+      html += `
+        <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-yellow" onclick="submitExam()">🏆 Submit Final Assessment</button>
+          <button class="btn btn-outline" onclick="resetExam()">🔄 Retake Assessment</button>
+        </div>
+        <div class="feedback-banner" id="exam-result" style="margin-top:20px;"></div>
+      `;
+      stage.innerHTML = html;
+    }
+
+    function selectExamOpt(qIdx, oIdx) {
+      if (state.examCompleted) return;
+      examAnswers[qIdx] = oIdx;
+      const box = document.getElementById(`ex-q-${qIdx}`);
+      box.querySelectorAll('.opt-btn').forEach((b, i) => {
+        b.style.borderColor = (i === oIdx) ? '#7C3AED' : '#CBD5E1';
+        b.style.background = (i === oIdx) ? '#EDE9FE' : '#FFFFFF';
+      });
+    }
+
+    function submitExam() {
+      const answeredCount = Object.keys(examAnswers).length;
+      const resBox = document.getElementById('exam-result');
+      if (answeredCount < examQuestions.length) {
+        resBox.className = 'feedback-banner show err';
+        resBox.textContent = `Almost there! You answered ${answeredCount} of 20 questions. Please answer all 20 before submitting!`;
+        return;
+      }
+
+      let totalCorrect = 0;
+      const catScores = { 'WILL': 0, 'GOING TO': 0, 'PRESENT CONTINUOUS': 0, 'PRESENT SIMPLE': 0 };
+
+      examQuestions.forEach((item, idx) => {
+        const chosen = examAnswers[idx];
+        const box = document.getElementById(`ex-q-${idx}`);
+        box.querySelectorAll('.opt-btn').forEach((b, i) => {
+          b.disabled = true;
+          b.style = '';
+          if (i === item.ans) b.classList.add('correct');
+          else if (i === chosen && chosen !== item.ans) b.classList.add('wrong');
+        });
+        if (chosen === item.ans) {
+          totalCorrect++;
+          catScores[item.cat]++;
+        }
+      });
+
+      const pct = Math.round((totalCorrect / examQuestions.length) * 100);
+      let level = '';
+      if (pct >= 90) level = '🏆 Future Master!';
+      else if (pct >= 80) level = '🌟 Excellent!';
+      else if (pct >= 70) level = '👍 Good progress!';
+      else level = '💪 Keep practising!';
+
+      const weakAreas = Object.entries(catScores)
+        .filter(([, sc]) => sc < 4)
+        .map(([cat, sc]) => `${cat} (${sc}/5)`);
+
+      if (!state.examCompleted) {
+        state.examCompleted = true;
+        state.score += totalCorrect * 10;
+        if (pct >= 70) {
+          state.score += 50;
+          document.getElementById('badge-champ').classList.add('unlocked');
+        }
+        updateHUD();
+      }
+
+      resBox.className = `feedback-banner show ${pct >= 70 ? 'ok' : 'err'}`;
+      resBox.innerHTML = `
+        <h3 style="font-size:1.4rem; margin-bottom:6px;">${level} — Score: ${totalCorrect} / 20 (${pct}%)</h3>
+        <p><strong>Breakdown by Structure:</strong>
+          WILL: ${catScores['WILL']}/5 •
+          GOING TO: ${catScores['GOING TO']}/5 •
+          PRESENT CONTINUOUS: ${catScores['PRESENT CONTINUOUS']}/5 •
+          PRESENT SIMPLE: ${catScores['PRESENT SIMPLE']}/5
+        </p>
+        <p style="margin-top:8px;">
+          ${weakAreas.length > 0
+            ? `🔍 <strong>Recommended Practice Areas:</strong> Review ${weakAreas.join(', ')} and try the Practice Games again!`
+            : `🎉 <strong>Outstanding!</strong> You mastered all four future structures and unlocked the <strong>🏆 FUTURE MASTERS CHAMPION</strong> badge (+50 bonus pts)!`}
+        </p>
+      `;
+    }
+
+    function resetExam() {
+      for (const k in examAnswers) delete examAnswers[k];
+      state.examCompleted = false;
+      renderExam();
+    }
+
+    renderExam();
+  </script>
+</body>
+</html>
